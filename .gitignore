@@ -1,0 +1,17 @@
+# Local Azure Developer CLI environment binding
+.azure/
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Generated evidence
+rehearsal-output/
