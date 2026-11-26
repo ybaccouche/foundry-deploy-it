@@ -7,9 +7,9 @@ Show a complete, understandable release loop on the real environment without pre
 ## Before the meeting
 
 ```bash
-cd ~/foundry-bootcamp/agent-framework-agent-basic-responses
+cd ~/foundry-bootcamp/demo_agent
 test -f azure.yaml
-azd ai agent show agent-framework-agent-basic-responses
+azd ai agent show demo_agent
 azd ai agent invoke --new-session --new-conversation "What is your role?"
 ```
 
@@ -39,7 +39,7 @@ Do not walk line by line through Bicep or YAML.
 ## 0:07–0:11 — Prove the current baseline
 
 ```bash
-azd ai agent show agent-framework-agent-basic-responses
+azd ai agent show demo_agent
 azd ai agent invoke --new-session --new-conversation "What is your role?"
 ```
 
@@ -51,7 +51,7 @@ If the room and environment are healthy, show the candidate marker in `main.py`,
 
 ```bash
 azd deploy
-azd ai agent show agent-framework-agent-basic-responses
+azd ai agent show demo_agent
 azd ai agent invoke --version <candidate-version> --new-session --new-conversation \
   "What is your role and release?"
 ```
@@ -105,10 +105,10 @@ Then name the next increment: Azure AI Search plus a managed-identity/RBAC failu
 
 ## Pass A — enough to sleep
 
-From the original, already-bound project folder:
+From the corrected `demo_agent` repository after binding it to the existing Foundry project:
 
 ```bash
-azd ai agent show agent-framework-agent-basic-responses
+azd ai agent show demo_agent
 azd ai agent invoke --new-session --new-conversation "What is your role?"
 ```
 

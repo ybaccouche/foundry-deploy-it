@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN = ROOT / "src" / "agent-framework-agent-basic-responses" / "main.py"
+MAIN = ROOT / "src" / "demo_agent" / "main.py"
 
 
 class BaselineTests(unittest.TestCase):

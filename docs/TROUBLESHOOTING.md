@@ -5,7 +5,7 @@
 You are in the parent folder. Run from the folder that contains `azure.yaml`:
 
 ```bash
-cd ~/foundry-bootcamp/agent-framework-agent-basic-responses
+cd ~/foundry-bootcamp/demo_agent
 pwd
 ls azure.yaml
 ```

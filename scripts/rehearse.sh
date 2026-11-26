@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AGENT_NAME="agent-framework-agent-basic-responses"
+AGENT_NAME="demo_agent"
 PROMPT="What is your role and release?"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:---smoke-only}"

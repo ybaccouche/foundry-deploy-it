@@ -4,7 +4,7 @@ requiredVersions:
   extensions:
     azure.ai.agents: '>=1.0.0-beta.4'
 
-name: agent-framework-agent-basic-responses
+name: demo_agent
 
 services:
   ai-project:
@@ -19,9 +19,9 @@ services:
           name: GlobalStandard
           capacity: 10
 
-  agent-framework-agent-basic-responses:
+  demo_agent:
     host: azure.ai.agent
-    project: src/agent-framework-agent-basic-responses
+    project: src/demo_agent
     language: python
     codeConfiguration:
       runtime: python_3_13
@@ -29,7 +29,7 @@ services:
     uses:
       - ai-project
     kind: hosted
-    name: agent-framework-agent-basic-responses
+    name: demo_agent
     description: A concise Deploy It rehearsal agent hosted by Microsoft Foundry.
     protocols:
       - protocol: responses

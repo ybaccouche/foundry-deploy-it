@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENT = ROOT / "src" / "agent-framework-agent-basic-responses"
+AGENT = ROOT / "src" / "demo_agent"
 
 REQUIRED_FILES = [
     ROOT / "azure.yaml",

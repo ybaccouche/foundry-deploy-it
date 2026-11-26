@@ -36,16 +36,16 @@ These checks do not need Azure credentials or Python dependencies.
 
 ## Tonight: lowest-risk path
 
-Your already-working project folder contains the `.azure` binding. Use that folder for the live smoke test; do **not** start from the parent `foundry-bootcamp` directory.
+Use the corrected `demo_agent` repository for the rehearsal. Bind this checkout to the existing Foundry project, then run from this folder; do **not** start from the parent `foundry-bootcamp` directory.
 
 ```bash
-cd ~/foundry-bootcamp/agent-framework-agent-basic-responses
+cd ~/foundry-bootcamp/demo_agent
 pwd
 test -f azure.yaml && echo "correct folder"
 
 az login
 azd auth login
-azd ai agent show agent-framework-agent-basic-responses
+azd ai agent show demo_agent
 azd ai agent invoke --new-session --new-conversation "What is your role?"
 ```
 
@@ -55,14 +55,14 @@ In a second terminal, from the same project folder:
 azd ai agent monitor --follow
 ```
 
-If those commands pass, you have enough for tomorrow. The controlled deploy/rollback exercise is documented in [`docs/FINAL_REHEARSAL_RUNBOOK.md`](docs/FINAL_REHEARSAL_RUNBOOK.md).
+If those commands pass, the fresh `demo_agent` baseline is ready for tomorrow. The controlled deploy/rollback exercise is documented in [`docs/FINAL_REHEARSAL_RUNBOOK.md`](docs/FINAL_REHEARSAL_RUNBOOK.md).
 
 ## Using this checkout with Azure
 
 A fresh checkout does not contain `.azure/` by design. Either:
 
 1. bind it interactively to the existing Foundry project using `azd ai agent init`, or
-2. merge these source/docs files into the original working project while preserving that project’s local `.azure/` folder.
+2. initialize a new local `azd` environment for this checkout and select the existing Foundry project.
 
 For a fresh binding, use the official template initialization flow and select **Use an existing Foundry project** plus the existing model deployment:
 
@@ -72,7 +72,7 @@ azd ai agent init \
   --deploy-mode code \
   --src . \
   --model-deployment gpt-5.4-mini \
-  --agent-name agent-framework-agent-basic-responses
+  --agent-name demo_agent
 ```
 
 Review `azure.yaml` before provisioning. For tomorrow’s already-provisioned environment, application-only changes use `azd deploy`; do not re-provision infrastructure during the rehearsal.
