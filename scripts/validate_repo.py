@@ -15,10 +15,16 @@ REQUIRED_FILES = [
     ROOT / "azure.yaml",
     AGENT / "main.py",
     AGENT / "pyproject.toml",
+    ROOT / "labs" / "04-deploy" / "README.md",
+    ROOT / "walkthrough" / "04-deploy-facilitator.md",
+    ROOT / "challenges" / "challenge-04.md",
+    ROOT / "docs" / "SIMPLE_EVALS.md",
+    ROOT / "evals" / "simple_evals.tsv",
     ROOT / "docs" / "FINAL_REHEARSAL_RUNBOOK.md",
     ROOT / "docs" / "DEV_TEST_PROMOTION_RUNBOOK.md",
     ROOT / "docs" / "PREREQUISITES_FOR_JORAN.md",
     ROOT / "scripts" / "promote_dev_test.sh",
+    ROOT / "scripts" / "run_simple_evals.sh",
 ]
 
 

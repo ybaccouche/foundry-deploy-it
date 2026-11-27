@@ -1,4 +1,4 @@
-# Pre-provisioning checklist (client-facing)
+# Pre-provisioning checklist (client-facing, no AI Search dependency)
 
 This session is client-facing and must run predictably. Pre-provision everything below so the live demo focuses on release decisions, not setup/debug.
 
@@ -15,29 +15,19 @@ This session is client-facing and must run predictably. Pre-provision everything
    - presenter account can read traces in both environments
 6. Outbound/network access validated for:
    - Foundry endpoints
-   - Azure AI Search endpoint
    - GitHub and Python package retrieval
 
-## 2) Azure AI Search pre-provisioning (mandatory for grounding demo)
+## 2) Attendee machine / demo machine pre-provisioning
 
-1. One AI Search service (or one per environment, depending on governance).
-2. Search index ready before the session (for example `it-support-kb`).
-3. At least 10-20 demo KB documents ingested (password reset, MFA reset, VPN, laptop replacement, escalation policy).
-4. A Foundry connection from each environment to AI Search.
-5. Managed identity/RBAC wired so agent runtime can query the index.
-6. Validate grounding in advance with one known query and one expected answer.
-
-## 3) Attendee machine / demo machine pre-provisioning
-
-1. Python 3.13+
-2. Azure CLI (`az`) and Azure Developer CLI (`azd`) compatible with current Foundry extension
+1. Azure CLI (`az`) and Azure Developer CLI (`azd`) compatible with current Foundry extension
 3. Authenticated before session start:
    - `az login`
    - `azd auth login`
 4. Browser access to Foundry portal
 5. This repository pre-cloned
+6. Optional: Python 3.13+ for full local-tooling parity (not required for MicroHack remote build participant flow)
 
-## 4) Environment contract to distribute
+## 3) Environment contract to distribute
 
 Each azd environment must contain these values:
 
@@ -46,13 +36,9 @@ Each azd environment must contain these values:
 - `FOUNDRY_AGENT_NAME`
 - `FOUNDRY_SCENARIO_NAME`
 - `DEMO_RELEASE_MARKER`
-- `FOUNDRY_SEARCH_CONNECTION_NAME`
-- `FOUNDRY_SEARCH_INDEX_NAME`
 
-## 5) Things to validate before going live
+## 4) Things to validate before going live
 
 1. `./scripts/preflight.sh` passes for dev and test.
 2. `azd ai agent invoke --new-session --new-conversation "What is your role and release?"` returns expected marker in both environments.
-3. Grounding query returns source-aware answer in both environments.
-4. Rollback target version is documented for each environment before any live deploy.
-
+3. Rollback target version is documented for each environment before any live deploy.

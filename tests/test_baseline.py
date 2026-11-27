@@ -27,6 +27,18 @@ class BaselineTests(unittest.TestCase):
         runbook = ROOT / "docs" / "DEV_TEST_PROMOTION_RUNBOOK.md"
         self.assertTrue(runbook.is_file())
 
+    def test_participant_lab_package_exists(self) -> None:
+        participant = ROOT / "labs" / "04-deploy" / "README.md"
+        facilitator = ROOT / "walkthrough" / "04-deploy-facilitator.md"
+        challenge = ROOT / "challenges" / "challenge-04.md"
+        eval_doc = ROOT / "docs" / "SIMPLE_EVALS.md"
+        eval_cases = ROOT / "evals" / "simple_evals.tsv"
+        self.assertTrue(participant.is_file())
+        self.assertTrue(facilitator.is_file())
+        self.assertTrue(challenge.is_file())
+        self.assertTrue(eval_doc.is_file())
+        self.assertTrue(eval_cases.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

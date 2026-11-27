@@ -7,7 +7,6 @@ cd "$ROOT"
 SOURCE_ENV="${SOURCE_ENV:-deploy-it-dev}"
 TARGET_ENV="${TARGET_ENV:-deploy-it-test}"
 PROMPT="${PROMPT:-What is your role and release?}"
-SEARCH_PROMPT="${SEARCH_PROMPT:-What is the escalation path for a locked account after two failed self-service resets?}"
 
 usage() {
   cat <<'TEXT'
@@ -33,7 +32,6 @@ activate_check() {
   local env_name="$1"
   printf '\n[%s] Routed endpoint validation\n' "$env_name"
   azd ai agent invoke --new-session --new-conversation "$PROMPT"
-  azd ai agent invoke --new-session --new-conversation "$SEARCH_PROMPT"
 }
 
 deploy_and_validate_candidate() {
@@ -69,7 +67,6 @@ deploy_and_validate_candidate() {
 
   printf '[%s] Candidate version: %s\n' "$env_name" "$candidate_version"
   azd ai agent invoke --version "$candidate_version" --new-session --new-conversation "$PROMPT"
-  azd ai agent invoke --version "$candidate_version" --new-session --new-conversation "$SEARCH_PROMPT"
 
   cat <<TEXT
 [$env_name] Manual step required:
@@ -98,4 +95,3 @@ Promotion rehearsal complete.
 - Activation verified on routed endpoint in each environment.
 - Rollback target was captured before each deploy.
 TEXT
-

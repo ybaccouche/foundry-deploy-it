@@ -8,6 +8,7 @@ AGENT_NAME="${FOUNDRY_AGENT_NAME:-demo-agent-dev}"
 failures=0
 ok() { printf '  [ok] %s\n' "$1"; }
 warn() { printf '  [!!] %s\n' "$1"; failures=$((failures + 1)); }
+note() { printf '  [--] %s\n' "$1"; }
 
 printf 'Deploy It preflight\n'
 for command_name in git python3 az azd; do
@@ -25,7 +26,11 @@ if command -v python3 >/dev/null 2>&1; then
 import sys
 raise SystemExit(0 if sys.version_info >= (3, 13) else 1)
 PY
-  then ok "Python is 3.13+"; else warn "Python 3.13+ is required by the sample"; fi
+  then
+    ok "Python is 3.13+"
+  else
+    note "Python is below 3.13 (acceptable for MicroHack remote build; 3.13+ only needed for full local parity)"
+  fi
   python3 scripts/validate_repo.py
 fi
 
