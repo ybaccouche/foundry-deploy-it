@@ -1,4 +1,4 @@
-# Foundry Deploy It Demo (client-facing)
+# Foundry Deploy It Demo 
 
 This repository demonstrates a **safe release flow for hosted agents** across two Foundry environments (**dev** and **test**) with:
 
