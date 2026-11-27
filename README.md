@@ -1,101 +1,96 @@
-# Deploy It — final-rehearsal baseline
+# Foundry Deploy It Demo (client-facing)
 
-A small, demonstrable repository for the **Foundry Bootcamp “Deploy It”** final rehearsal. It packages the flow that has already been proven on the live environment:
+This repository demonstrates a **safe release flow for hosted agents** across two Foundry environments (**dev** and **test**) with:
 
-**existing Foundry project → Agent Framework code → `azd deploy` → version-specific validation → activation → rollback → monitoring**
+- versioned deployments (`azd deploy`)
+- explicit candidate validation (`--version`)
+- manual activation and rollback
+- AI Search-grounded behavior checks
 
-The goal is not to finish the full December lab tonight. The goal is to have a calm, credible 30-minute walkthrough on the real environment.
+The scenario is intentionally simple and real-world: **IT support policy assistant** (password reset, MFA reset, VPN, escalation policy).
 
-## What is included
+## What this repo is for
 
-- Microsoft Agent Framework agent using the Foundry Responses protocol.
-- `azure.yaml` for a Foundry project, model deployment, and hosted agent.
-- A deliberately distinct `candidate-release` response so version tests are unambiguous.
-- Dependency-free repository validation and unit tests.
-- Cloud preflight and two rehearsal modes.
-- A 30-minute presenter runbook, fallback path, troubleshooting notes, and a copyable prerequisite list for Joran.
-- A lightweight CI workflow that validates the repository; cloud deployment is intentionally not automated for this rehearsal.
+Use this repo to demo:
 
-## Scope boundary for tomorrow
+1. modify agent behavior (release marker + instructions)
+2. deploy candidate to dev
+3. validate exact candidate version
+4. promote same code to test
+5. activate routed version
+6. demonstrate rollback to previous stable version
+7. observe logs/monitoring
 
-**Show now:** inspect configuration, invoke the current endpoint, deploy a candidate if the room agrees, test a specific version with a fresh conversation, activate, roll back, and point to monitoring.
+## Pre-provisioning (mandatory for client demos)
 
-**Explain, do not build live:** platform Bicep hand-off and CI/CD.
+Full checklist: [`docs/PREREQUISITES_FOR_JORAN.md`](docs/PREREQUISITES_FOR_JORAN.md)
 
-**Next iteration:** Azure AI Search, managed-identity/RBAC failure and recovery, full evaluation gate, and attendee-scale automation.
+Minimum:
 
-## Local repository check
+- two Foundry environments/projects: dev + test
+- model deployment in both envs (same deployment name)
+- hosted agent target per env
+- AI Search service/index ingested and connected in Foundry
+- RBAC + tracing permissions validated before the session
+
+## Environment contract
+
+Each azd environment must define:
+
+- `FOUNDRY_PROJECT_ENDPOINT`
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME`
+- `FOUNDRY_AGENT_NAME`
+- `FOUNDRY_SCENARIO_NAME`
+- `DEMO_RELEASE_MARKER`
+- `FOUNDRY_SEARCH_CONNECTION_NAME`
+- `FOUNDRY_SEARCH_INDEX_NAME`
+
+See `src/demo_agent/.env.example` for shape.
+
+## Local checks
+
+```bash
+make check
+```
+
+Equivalent:
 
 ```bash
 python3 scripts/validate_repo.py
 python3 -m unittest discover -s tests -v
-bash -n scripts/preflight.sh scripts/rehearse.sh
+bash -n scripts/preflight.sh scripts/rehearse.sh scripts/promote_dev_test.sh
 ```
 
-These checks do not need Azure credentials or Python dependencies.
-
-## Tonight: lowest-risk path
-
-Use the corrected `demo_agent` repository for the rehearsal. Bind this checkout to the existing Foundry project, then run from this folder; do **not** start from the parent `foundry-bootcamp` directory.
+## Single-environment rehearsal
 
 ```bash
-cd ~/foundry-bootcamp/demo_agent
-pwd
-test -f azure.yaml && echo "correct folder"
-
-az login
-azd auth login
-azd ai agent show demo_agent
-azd ai agent invoke --new-session --new-conversation "What is your role?"
-```
-
-In a second terminal, from the same project folder:
-
-```bash
-azd ai agent monitor --follow
-```
-
-If those commands pass, the fresh `demo_agent` baseline is ready for tomorrow. The controlled deploy/rollback exercise is documented in [`docs/FINAL_REHEARSAL_RUNBOOK.md`](docs/FINAL_REHEARSAL_RUNBOOK.md).
-
-## Using this checkout with Azure
-
-A fresh checkout does not contain `.azure/` by design. Either:
-
-1. bind it interactively to the existing Foundry project using `azd ai agent init`, or
-2. initialize a new local `azd` environment for this checkout and select the existing Foundry project.
-
-For a fresh binding, use the official template initialization flow and select **Use an existing Foundry project** plus the existing model deployment:
-
-```bash
-azd ai agent init \
-  --template "https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml" \
-  --deploy-mode code \
-  --src . \
-  --model-deployment gpt-5.4-mini \
-  --agent-name demo_agent
-```
-
-Review `azure.yaml` before provisioning. For tomorrow’s already-provisioned environment, application-only changes use `azd deploy`; do not re-provision infrastructure during the rehearsal.
-
-## Commands
-
-```bash
-# Repository only
-python3 scripts/validate_repo.py
-
-# Cloud checks after this folder is bound
 ./scripts/preflight.sh
 ./scripts/rehearse.sh --smoke-only
-
-# Controlled new version + manual activation + rollback
 ./scripts/rehearse.sh --deploy
 ```
 
-## Source basis
+`--deploy` walks through candidate deploy, version-specific validation, manual activation, and rollback verification.
 
-The hosted-agent structure follows Microsoft’s current basic Agent Framework sample and Microsoft Foundry guidance:
+## Dev/Test promotion rehearsal
 
-- https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic
-- https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd
-- https://learn.microsoft.com/azure/foundry/agents/how-to/manage-hosted-agent
-- https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli
+```bash
+SOURCE_ENV=deploy-it-dev TARGET_ENV=deploy-it-test ./scripts/promote_dev_test.sh --deploy
+```
+
+Detailed flow: [`docs/DEV_TEST_PROMOTION_RUNBOOK.md`](docs/DEV_TEST_PROMOTION_RUNBOOK.md)
+
+## Repository structure
+
+- `src/demo_agent/main.py` — Agent Framework hosted-agent entry point
+- `azure.yaml` — Foundry project + hosted-agent deployment contract
+- `scripts/preflight.sh` — environment and binding checks
+- `scripts/rehearse.sh` — single-environment release/rollback demo
+- `scripts/promote_dev_test.sh` — cross-environment promotion demo
+- `docs/` — presenter runbooks, architecture scope, troubleshooting, prerequisites
+
+## Important notes
+
+- This repo intentionally keeps activation/rollback as **manual Foundry portal steps** so decision points are visible to the audience.
+- Fresh validation must always use `--new-session --new-conversation` to avoid stale context.
+- Do not commit populated `.env` or `.azure/`.
+

@@ -16,7 +16,9 @@ REQUIRED_FILES = [
     AGENT / "main.py",
     AGENT / "pyproject.toml",
     ROOT / "docs" / "FINAL_REHEARSAL_RUNBOOK.md",
+    ROOT / "docs" / "DEV_TEST_PROMOTION_RUNBOOK.md",
     ROOT / "docs" / "PREREQUISITES_FOR_JORAN.md",
+    ROOT / "scripts" / "promote_dev_test.sh",
 ]
 
 
@@ -38,6 +40,7 @@ def main() -> None:
         "ResponsesHostServer",
         "DefaultAzureCredential",
         'default_options={"store": False}',
+        "FOUNDRY_SCENARIO_NAME",
         "candidate-release",
     ]
     for token in required_source_tokens:
@@ -48,7 +51,9 @@ def main() -> None:
     required_yaml_tokens = [
         "host: azure.ai.project",
         "host: azure.ai.agent",
+        "endpoint: ${FOUNDRY_PROJECT_ENDPOINT}",
         "kind: hosted",
+        "name: ${FOUNDRY_AGENT_NAME}",
         "protocol: responses",
         "runtime: python_3_13",
         'PYTHONNOUSERSITE: "1"',

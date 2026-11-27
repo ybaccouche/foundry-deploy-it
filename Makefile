@@ -1,9 +1,9 @@
-.PHONY: check preflight smoke deploy
+.PHONY: check preflight smoke deploy promote
 
 check:
 	python3 scripts/validate_repo.py
 	python3 -m unittest discover -s tests -v
-	bash -n scripts/preflight.sh scripts/rehearse.sh
+	bash -n scripts/preflight.sh scripts/rehearse.sh scripts/promote_dev_test.sh
 
 preflight:
 	./scripts/preflight.sh
@@ -13,3 +13,6 @@ smoke:
 
 deploy:
 	./scripts/rehearse.sh --deploy
+
+promote:
+	./scripts/promote_dev_test.sh --deploy

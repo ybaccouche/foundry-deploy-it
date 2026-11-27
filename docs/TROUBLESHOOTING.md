@@ -5,7 +5,7 @@
 You are in the parent folder. Run from the folder that contains `azure.yaml`:
 
 ```bash
-cd ~/foundry-bootcamp/demo_agent
+cd <repo-root>
 pwd
 ls azure.yaml
 ```
@@ -32,6 +32,15 @@ A new session without a new conversation can preserve misleading context.
 ## Portal says V1 is active but `azd ai agent show` reports V2
 
 `show` can report the latest deployed version. Validate the routed version by invoking the default endpoint with a fresh session and conversation. Treat observed behavior and endpoint routing as the check, not the latest-version label alone.
+
+## `FOUNDRY_AGENT_NAME` is missing
+
+The scripts resolve the agent from azd environment values. Add it and rerun preflight:
+
+```bash
+azd env set FOUNDRY_AGENT_NAME demo-agent-dev
+./scripts/preflight.sh
+```
 
 ## Monitoring terminal shows nothing
 

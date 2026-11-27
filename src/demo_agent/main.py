@@ -11,9 +11,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RELEASE_MARKER = "VERSION 5 - UPDATED AGENT"
+RELEASE_MARKER = os.getenv("DEMO_RELEASE_MARKER", "candidate-release")
+SCENARIO_NAME = os.getenv(
+    "FOUNDRY_SCENARIO_NAME", "IT support policy assistant"
+)
+SEARCH_CONNECTION_NAME = os.getenv("FOUNDRY_SEARCH_CONNECTION_NAME", "").strip()
+SEARCH_INDEX_NAME = os.getenv("FOUNDRY_SEARCH_INDEX_NAME", "").strip()
 ROLE_RESPONSE = (
-    "I am the Deploy It rehearsal assistant for the Foundry Bootcamp "
+    f"I am the {SCENARIO_NAME} for the Foundry Bootcamp Deploy It session "
     f"({RELEASE_MARKER})."
 )
 
@@ -42,12 +47,25 @@ def build_agent() -> Agent:
         credential=DefaultAzureCredential(),
     )
 
+    search_instructions = (
+        "Azure AI Search is configured for this environment. "
+        f"Use the knowledge connection '{SEARCH_CONNECTION_NAME}' and index "
+        f"'{SEARCH_INDEX_NAME}' when available. "
+        "When you use grounded knowledge, include short source references "
+        "(document title and section). If grounded evidence is unavailable, "
+        "say that explicitly."
+        if SEARCH_CONNECTION_NAME and SEARCH_INDEX_NAME
+        else "Azure AI Search is not configured in this environment. "
+        "Be explicit that your answer is not grounded in enterprise documents."
+    )
+
     return Agent(
         client=client,
         instructions=(
             f"{ROLE_RESPONSE} "
             "Be concise, calm, and practical. "
             "If asked for your role or release, repeat the exact role statement above. "
+            f"{search_instructions} "
             "Do not claim that a deployment, activation, or rollback succeeded unless "
             "the user provides evidence that it did."
         ),

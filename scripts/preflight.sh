@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AGENT_NAME="demo_agent"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+AGENT_NAME="${FOUNDRY_AGENT_NAME:-demo-agent-dev}"
 
 failures=0
 ok() { printf '  [ok] %s\n' "$1"; }
@@ -34,6 +34,19 @@ if command -v az >/dev/null 2>&1; then
 fi
 
 if command -v azd >/dev/null 2>&1; then
+  if ENV_VALUES="$(azd env get-values 2>/tmp/deploy-it-env.err)"; then
+    for required_name in FOUNDRY_PROJECT_ENDPOINT AZURE_AI_MODEL_DEPLOYMENT_NAME FOUNDRY_AGENT_NAME; do
+      if printf '%s\n' "$ENV_VALUES" | grep -q "^${required_name}="; then
+        ok "azd env has ${required_name}"
+      else
+        warn "azd env is missing ${required_name}"
+      fi
+    done
+  else
+    warn "azd env values are unavailable from this folder"
+    sed -n '1,8p' /tmp/deploy-it-env.err || true
+  fi
+
   if azd ai agent show "$AGENT_NAME" >/tmp/deploy-it-agent-show.txt 2>/tmp/deploy-it-agent-show.err; then
     ok "azd is bound to the hosted agent"
     sed -n '1,16p' /tmp/deploy-it-agent-show.txt

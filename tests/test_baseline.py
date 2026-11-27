@@ -14,14 +14,18 @@ class BaselineTests(unittest.TestCase):
 
     def test_candidate_has_unambiguous_release_marker(self) -> None:
         source = MAIN.read_text(encoding="utf-8")
-        self.assertIn('RELEASE_MARKER = "candidate-release"', source)
-        self.assertIn("Deploy It rehearsal assistant", source)
+        self.assertIn('"candidate-release"', source)
+        self.assertIn("FOUNDRY_SCENARIO_NAME", source)
 
     def test_fresh_conversation_safety_is_documented(self) -> None:
         runbook = (ROOT / "docs" / "FINAL_REHEARSAL_RUNBOOK.md").read_text(
             encoding="utf-8"
         )
         self.assertIn("--new-session --new-conversation", runbook)
+
+    def test_dev_test_promotion_runbook_exists(self) -> None:
+        runbook = ROOT / "docs" / "DEV_TEST_PROMOTION_RUNBOOK.md"
+        self.assertTrue(runbook.is_file())
 
 
 if __name__ == "__main__":

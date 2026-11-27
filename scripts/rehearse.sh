@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AGENT_NAME="demo_agent"
+AGENT_NAME="${FOUNDRY_AGENT_NAME:-demo-agent-dev}"
+SCENARIO_NAME="${FOUNDRY_SCENARIO_NAME:-IT support policy assistant}"
 PROMPT="What is your role and release?"
+SEARCH_PROMPT="What is the escalation path for a locked account after two failed self-service resets?"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:---smoke-only}"
 cd "$ROOT"
@@ -16,6 +18,8 @@ printf '\n=== Deploy It rehearsal (%s) ===\n' "$MODE"
 
 printf '\n[1/3] Verify the currently routed version with a fresh conversation\n'
 azd ai agent invoke --new-session --new-conversation "$PROMPT"
+printf '\nOptional grounding check for %s:\n' "$SCENARIO_NAME"
+azd ai agent invoke --new-session --new-conversation "$SEARCH_PROMPT"
 
 if [[ "$MODE" == "--smoke-only" ]]; then
   cat <<'TEXT'
@@ -56,6 +60,7 @@ fi
 
 printf '\nValidate candidate version %s directly (production routing is unchanged until activation).\n' "$CANDIDATE_VERSION"
 azd ai agent invoke --version "$CANDIDATE_VERSION" --new-session --new-conversation "$PROMPT"
+azd ai agent invoke --version "$CANDIDATE_VERSION" --new-session --new-conversation "$SEARCH_PROMPT"
 
 printf '\n[3/3] Activate, verify, then roll back in Foundry\n'
 cat <<TEXT

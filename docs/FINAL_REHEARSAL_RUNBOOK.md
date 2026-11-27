@@ -1,15 +1,15 @@
-# Final rehearsal runbook — 30 minutes
+# Final rehearsal runbook — 30 minutes (single environment)
 
 ## Objective
 
-Show a complete, understandable release loop on the real environment without pretending the full December lab is finished.
+Show a complete, understandable release loop on one environment without pretending the full December lab is finished.
 
 ## Before the meeting
 
 ```bash
-cd ~/foundry-bootcamp/demo_agent
+cd <repo-root>
 test -f azure.yaml
-azd ai agent show demo_agent
+azd ai agent show "$FOUNDRY_AGENT_NAME"
 azd ai agent invoke --new-session --new-conversation "What is your role?"
 ```
 
@@ -99,16 +99,18 @@ Say:
 
 > “We executed the release loop manually so each control is visible. In CI/CD, the same source revision is tested, evaluated, deployed as a candidate, validated, approved, and then routed. Garima’s session owns evaluation depth; this session owns deployment and recovery.”
 
-Then name the next increment: Azure AI Search plus a managed-identity/RBAC failure-and-recovery demonstration.
+Then point to the dev/test promotion runbook for the full client-facing flow:
+
+- [`DEV_TEST_PROMOTION_RUNBOOK.md`](DEV_TEST_PROMOTION_RUNBOOK.md)
 
 # Tonight’s one-pass plan
 
 ## Pass A — enough to sleep
 
-From the corrected `demo_agent` repository after binding it to the existing Foundry project:
+From this repository after binding it to the existing Foundry project:
 
 ```bash
-azd ai agent show demo_agent
+azd ai agent show "$FOUNDRY_AGENT_NAME"
 azd ai agent invoke --new-session --new-conversation "What is your role?"
 ```
 
