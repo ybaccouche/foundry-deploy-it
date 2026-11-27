@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RELEASE_MARKER = "candidate-release"
+RELEASE_MARKER = "VERSION 5 - UPDATED AGENT"
 ROLE_RESPONSE = (
     "I am the Deploy It rehearsal assistant for the Foundry Bootcamp "
     f"({RELEASE_MARKER})."

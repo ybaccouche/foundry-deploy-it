@@ -1,48 +1,33 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
 
 requiredVersions:
-  extensions:
-    azure.ai.agents: '>=1.0.0-beta.4'
-
-name: demo_agent
-
+    extensions:
+        azure.ai.agents: '>=1.0.0-beta.4'
+name: demo-agent
 services:
-  ai-project:
-    host: azure.ai.project
-    deployments:
-      - name: gpt-5.4-mini
-        model:
-          format: OpenAI
-          name: gpt-5.4-mini
-          version: '2026-03-17'
-        sku:
-          name: GlobalStandard
-          capacity: 10
-
-  demo_agent:
-    host: azure.ai.agent
-    project: src/demo_agent
-    language: python
-    codeConfiguration:
-      runtime: python_3_13
-      entryPoint: main.py
-    uses:
-      - ai-project
-    kind: hosted
-    name: demo_agent
-    description: A concise Deploy It rehearsal agent hosted by Microsoft Foundry.
-    protocols:
-      - protocol: responses
-        version: 2.0.0
-    environmentVariables:
-      - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
-        value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
-    env:
-      PYTHONNOUSERSITE: "1"
-    container:
-      resources:
-        cpu: '0.5'
-        memory: 1Gi
-
+    ai-project:
+        host: azure.ai.project
+        endpoint: https://deploy-it-sesh-resource.services.ai.azure.com/api/projects/deploy-it-sesh
+    demo-agent:
+        project: src/demo_agent
+        host: azure.ai.agent
+        language: python
+        uses:
+            - ai-project
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+        codeConfiguration:
+            dependencyResolution: remote_build
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        kind: hosted
+        name: demo-agent
+        protocols:
+            - protocol: responses
+              version: 2.0.0
 infra:
-  provider: microsoft.foundry
+    provider: microsoft.foundry
